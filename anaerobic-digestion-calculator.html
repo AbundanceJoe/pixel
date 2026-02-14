@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐄 CowCulator ⚡ - Anaerobic Digestion Power Calculator | Abundant Mines</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0a0f1c 0%, #1e2a3e 50%, #0d1420 100%);
+            color: #e1e8f0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: rgba(30, 42, 62, 0.3);
+            border-radius: 20px;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #22c55e, #10b981, #059669);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            color: #94a3b8;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .input-section {
+            background: rgba(30, 42, 62, 0.4);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(34, 197, 94, 0.1);
+            height: fit-content;
+        }
+
+        .results-section {
+            background: rgba(30, 42, 62, 0.4);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(34, 197, 94, 0.1);
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: flex;
+            align-items: center;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #22c55e;
+            margin-bottom: 8px;
+        }
+
+        .emoji {
+            margin-right: 8px;
+            font-size: 1.2em;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            background: rgba(15, 23, 42, 0.8);
+            color: #e1e8f0;
+            border: 2px solid rgba(34, 197, 94, 0.2);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: #22c55e;
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.2);
+        }
+
+        .result-card {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid #22c55e;
+        }
+
+        .result-card h3 {
+            color: #22c55e;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 10px;
+            background: rgba(30, 42, 62, 0.3);
+            border-radius: 8px;
+        }
+
+        .stat-value {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #22c55e;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+
+        .big-result {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(16, 185, 129, 0.05));
+            border-radius: 20px;
+            margin: 20px 0;
+            border: 2px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .big-result .value {
+            font-size: 3em;
+            font-weight: bold;
+            color: #22c55e;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .big-result .label {
+            font-size: 1.2em;
+            color: #e1e8f0;
+        }
+
+        .heat-integration {
+            background: rgba(251, 146, 60, 0.1);
+            border-left-color: #f59e0b;
+            border: 1px solid rgba(251, 146, 60, 0.2);
+        }
+
+        .heat-integration h3 {
+            color: #f59e0b;
+        }
+
+        .bitcoin-section {
+            background: rgba(251, 146, 60, 0.1);
+            border-left-color: #f59e0b;
+            border: 1px solid rgba(251, 146, 60, 0.2);
+        }
+
+        .bitcoin-section h3 {
+            color: #f59e0b;
+        }
+
+        .advanced-toggle {
+            background: #22c55e;
+            color: #0f172a;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .advanced-toggle:hover {
+            background: #16a34a;
+            transform: translateY(-2px);
+        }
+
+        .advanced-inputs {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 10px;
+        }
+
+        .advanced-inputs.show {
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(30, 42, 62, 0.6);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #22c55e, #10b981);
+            transition: width 0.5s ease;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #94a3b8;
+            border-top: 1px solid rgba(34, 197, 94, 0.1);
+        }
+
+        .alert {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid #22c55e;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .alert .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🐄 CowCulator ⚡</h1>
+            <p>Calculate anaerobic digestion power generation with integrated Bitcoin miner waste heat optimization. Powered by Abundant Mines technology.</p>
+        </div>
+
+        <div class="main-grid">
+            <div class="input-section">
+                <div class="input-group">
+                    <label><span class="emoji">🐄</span>Number of Dairy Cows</label>
+                    <input type="number" id="numCows" value="5000" min="1" max="100000">
+                </div>
+
+                <div class="input-group">
+                    <label><span class="emoji">🏭</span>Digester Type</label>
+                    <select id="digesterType">
+                        <option value="mesophilic">Mesophilic (95-105°F)</option>
+                        <option value="thermophilic">Thermophilic (130-140°F)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label><span class="emoji">⚡</span>Generator Efficiency</label>
+                    <select id="genEfficiency">
+                        <option value="35">35% (Standard)</option>
+                        <option value="37" selected>37% (Good)</option>
+                        <option value="40">40% (Premium)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label><span class="emoji">🔥</span>Include Bitcoin Miners</label>
+                    <select id="includeBitcoin">
+                        <option value="no">No Bitcoin Integration</option>
+                        <option value="yes" selected>Yes - Bitcoin Heat Integration</option>
+                    </select>
+                </div>
+
+                <div class="input-group" id="bitcoinInputs">
+                    <label><span class="emoji">⛏️</span>Number of Bitcoin Miners</label>
+                    <input type="number" id="numMiners" value="100" min="0" max="10000">
+                </div>
+
+                <div class="input-group">
+                    <label><span class="emoji">💰</span>Electricity Rate (¢/kWh)</label>
+                    <input type="number" id="electricityRate" value="8.0" min="1" max="50" step="0.1">
+                    <div style="display: flex; gap: 8px; margin-top: 8px;">
+                        <button onclick="setRate(4.5)" style="background: rgba(34, 197, 94, 0.2); border: 1px solid #22c55e; color: #22c55e; padding: 4px 8px; border-radius: 4px; font-size: 0.8em; cursor: pointer;">Wholesale</button>
+                        <button onclick="setRate(8.0)" style="background: rgba(34, 197, 94, 0.2); border: 1px solid #22c55e; color: #22c55e; padding: 4px 8px; border-radius: 4px; font-size: 0.8em; cursor: pointer;">Industrial</button>
+                        <button onclick="setRate(13.5)" style="background: rgba(34, 197, 94, 0.2); border: 1px solid #22c55e; color: #22c55e; padding: 4px 8px; border-radius: 4px; font-size: 0.8em; cursor: pointer;">Residential</button>
+                    </div>
+                </div>
+
+                <button class="advanced-toggle" onclick="toggleAdvanced()">Advanced Settings</button>
+                
+                <div class="advanced-inputs" id="advancedInputs">
+                    <div class="input-group">
+                        <label><span class="emoji">💩</span>Manure Capture Rate (%)</label>
+                        <input type="number" id="captureRate" value="87" min="50" max="95">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label><span class="emoji">🔋</span>Parasitic Load (%)</label>
+                        <input type="number" id="parasiticLoad" value="12" min="5" max="20">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label><span class="emoji">🌡️</span>Ambient Temperature (°F)</label>
+                        <input type="number" id="ambientTemp" value="45" min="-20" max="100">
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <div class="big-result">
+                    <span class="value" id="totalPowerOutput">0.0</span>
+                    <span class="label">MW Continuous Power Generation</span>
+                </div>
+
+                <div class="result-card" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(16, 185, 129, 0.05)); border: 2px solid rgba(34, 197, 94, 0.2);">
+                    <h3><span class="emoji">🐄</span>Cow Power Value</h3>
+                    <div class="stat-grid">
+                        <div class="stat">
+                            <span class="stat-value" id="powerPerCow">0.0</span>
+                            <div class="stat-label">kW per cow</div>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="valuePerCow">$0</span>
+                            <div class="stat-label">Annual revenue per cow</div>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="totalCowValue">$0</span>
+                            <div class="stat-label">Total herd annual value</div>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="dailyValuePerCow">$0</span>
+                            <div class="stat-label">Daily revenue per cow</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <h3><span class="emoji">🫧</span>Biogas Production</h3>
+                    <div class="stat-grid">
+                        <div class="stat">
+                            <span class="stat-value" id="biogasDaily">0</span>
+                            <div class="stat-label">ft³/day biogas</div>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="methaneDaily">0</span>
+                            <div class="stat-label">ft³/day methane</div>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="methaneValue">$0</span>
+                            <div class="stat-label">Daily methane value</div>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="dailyEnergy">0</span>
+                            <div class="stat-label">MWh/day thermal</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <h3><span class="emoji">⚡</span>Power Generation</h3>
+                    <div class="stat-grid">
+                        <div class="stat">
+                            <span class="stat-value" id="grossPower">0.0</span>
+                            <div class="stat-label">MW gross</div>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="netPower">0.0</span>
+                            <div class="stat-label">MW net export</div>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="dailykWh">0</span>
+                            <div class="stat-label">kWh/day @ 100% uptime</div>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="annualkWh">0</span>
+                            <div class="stat-label">kWh/year @ 100% uptime</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <h3><span class="emoji">💰</span>Revenue Analysis</h3>
+                    <div class="stat-grid">
+                        <div class="stat">
+                            <span class="stat-value" id="electricityRateDisplay">0¢</span>
+                            <div class="stat-label">Rate per kWh</div>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="dailyRevenue">$0</span>
+                            <div class="stat-label">Daily power revenue</div>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="monthlyRevenue">$0</span>
+                            <div class="stat-label">Monthly power revenue</div>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="annualRevenue">$0</span>
+                            <div class="stat-label">Annual power revenue</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card heat-integration" id="heatSection">
+                    <h3><span class="emoji">🔥</span>Heat Integration Analysis</h3>
+                    <div class="stat-grid">
+                        <div class="stat">
+                            <span class="stat-value" id="heatRequired">0</span>
+                            <div class="stat-label">Million BTU/hr required</div>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="bitcoinHeat">0</span>
+                            <div class="stat-label">Million BTU/hr from miners</div>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="heatCoverage">0%</span>
+                            <div class="stat-label">Heat coverage</div>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="heatSavings">$0</span>
+                            <div class="stat-label">Daily heating savings</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card bitcoin-section" id="bitcoinSection">
+                    <h3><span class="emoji">₿</span>Bitcoin Mining Integration</h3>
+                    <div class="stat-grid">
+                        <div class="stat">
+                            <span class="stat-value" id="bitcoinPower">0</span>
+                            <div class="stat-label">kW mining power</div>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="bitcoinRevenue">$0</span>
+                            <div class="stat-label">Daily mining revenue</div>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="totalRevenue">$0</span>
+                            <div class="stat-label">Total daily revenue</div>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="revenueBoost">0%</span>
+                            <div class="stat-label">Revenue boost vs biogas only</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert">
+                    <span class="emoji">💡</span>
+                    <div>
+                        <strong>Circular Energy System:</strong> Bitcoin miner waste heat maintains optimal digester temperatures, 
+                        while biogas powers both miners and grid export. This integration can improve overall system efficiency by 15-25%.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🌱 Powered by <strong>Abundant Mines</strong> | Sustainable Bitcoin Mining & Clean Energy Solutions</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">
+                Calculations based on industry standards for dairy manure anaerobic digestion. 
+                Actual results may vary based on local conditions, manure composition, and operational factors.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Constants based on your research
+        const CONSTANTS = {
+            MANURE_PER_COW_LBS: 120,
+            BIOGAS_PER_COW_CFD: 323,
+            METHANE_PERCENTAGE: 0.60,
+            BTU_PER_CF_METHANE: 1000,
+            BTU_TO_KWH: 3412,
+            METHANE_PRICE_PER_CF: 0.005, // $5 per MCF
+            BITCOIN_PRICE: 95000,
+            MINER_POWER_KW: 3.5,
+            MINER_HEAT_BTU_HR: 11950, // ~3.5kW * 3412 BTU/kWh
+            MINER_DAILY_BTC: 0.00001, // Rough estimate
+            HEATING_COST_PER_MBTU: 15
+        };
+
+        function calculateResults() {
+            const numCows = parseInt(document.getElementById('numCows').value) || 0;
+            const digesterType = document.getElementById('digesterType').value;
+            const genEfficiency = parseFloat(document.getElementById('genEfficiency').value) / 100;
+            const includeBitcoin = document.getElementById('includeBitcoin').value === 'yes';
+            const numMiners = parseInt(document.getElementById('numMiners').value) || 0;
+            const electricityRate = parseFloat(document.getElementById('electricityRate').value) || 8.0;
+            const captureRate = parseFloat(document.getElementById('captureRate').value) / 100 || 0.87;
+            const parasiticLoad = parseFloat(document.getElementById('parasiticLoad').value) / 100 || 0.12;
+            const ambientTemp = parseFloat(document.getElementById('ambientTemp').value) || 45;
+
+            // Biogas calculations
+            const biogasDaily = numCows * CONSTANTS.BIOGAS_PER_COW_CFD * captureRate;
+            const methaneDaily = biogasDaily * CONSTANTS.METHANE_PERCENTAGE;
+            const thermalBTUDaily = methaneDaily * CONSTANTS.BTU_PER_CF_METHANE;
+            const thermalMWhDaily = thermalBTUDaily / CONSTANTS.BTU_TO_KWH / 1000;
+
+            // Power generation
+            const electricalMWhDaily = thermalMWhDaily * genEfficiency;
+            const grossPowerMW = electricalMWhDaily / 24;
+            const netPowerMW = grossPowerMW * (1 - parasiticLoad);
+
+            // Heat requirements (varies by digester type and ambient temp)
+            const targetTemp = digesterType === 'thermophilic' ? 135 : 100;
+            const tempDiff = targetTemp - ambientTemp;
+            const heatRequiredMBTUHr = (numCows * 0.5 * tempDiff) / 1000; // Simplified calc
+
+            // Bitcoin mining calculations
+            const bitcoinPowerKW = numMiners * CONSTANTS.MINER_POWER_KW;
+            const bitcoinHeatMBTUHr = (numMiners * CONSTANTS.MINER_HEAT_BTU_HR) / 1000000;
+            const heatCoverage = Math.min(100, (bitcoinHeatMBTUHr / heatRequiredMBTUHr) * 100);
+
+            // Revenue calculations
+            const methaneValue = methaneDaily * CONSTANTS.METHANE_PRICE_PER_CF;
+            const powerPricePer_MWh = electricityRate * 10; // Convert cents/kWh to $/MWh
+            const dailyPowerRevenue = netPowerMW * 24 * powerPricePer_MWh;
+            const bitcoinRevenue = numMiners * CONSTANTS.MINER_DAILY_BTC * CONSTANTS.BITCOIN_PRICE;
+            const heatSavings = Math.min(heatRequiredMBTUHr, bitcoinHeatMBTUHr) * CONSTANTS.HEATING_COST_PER_MBTU;
+            const totalRevenue = dailyPowerRevenue + bitcoinRevenue + heatSavings;
+            const revenueBoost = dailyPowerRevenue > 0 ? ((totalRevenue - dailyPowerRevenue) / dailyPowerRevenue) * 100 : 0;
+
+            // Calculate kWh values
+            const dailykWh = netPowerMW * 1000 * 24; // MW to kW * 24 hours
+            const annualkWh = dailykWh * 365;
+            const monthlyRevenue = dailyPowerRevenue * 30;
+
+            // Calculate per-cow values
+            const powerPerCow = numCows > 0 ? (netPowerMW * 1000) / numCows : 0;
+            const valuePerCow = numCows > 0 ? (dailyPowerRevenue * 365) / numCows : 0;
+            const dailyValuePerCow = numCows > 0 ? dailyPowerRevenue / numCows : 0;
+            const totalCowValue = dailyPowerRevenue * 365;
+
+            // Update UI
+            document.getElementById('totalPowerOutput').textContent = netPowerMW.toFixed(1);
+            document.getElementById('biogasDaily').textContent = Math.round(biogasDaily).toLocaleString();
+            document.getElementById('methaneDaily').textContent = Math.round(methaneDaily).toLocaleString();
+            document.getElementById('methaneValue').textContent = '$' + Math.round(methaneValue).toLocaleString();
+            document.getElementById('dailyEnergy').textContent = thermalMWhDaily.toFixed(1);
+            
+            document.getElementById('grossPower').textContent = grossPowerMW.toFixed(1);
+            document.getElementById('netPower').textContent = netPowerMW.toFixed(1);
+            document.getElementById('dailykWh').textContent = Math.round(dailykWh).toLocaleString();
+            document.getElementById('annualkWh').textContent = Math.round(annualkWh).toLocaleString();
+            
+            document.getElementById('electricityRateDisplay').textContent = electricityRate.toFixed(1) + '¢';
+            document.getElementById('dailyRevenue').textContent = '$' + Math.round(dailyPowerRevenue).toLocaleString();
+            document.getElementById('monthlyRevenue').textContent = '$' + Math.round(monthlyRevenue).toLocaleString();
+            document.getElementById('annualRevenue').textContent = '$' + Math.round(dailyPowerRevenue * 365).toLocaleString();
+
+            // Update cow value displays
+            document.getElementById('powerPerCow').textContent = powerPerCow.toFixed(2);
+            document.getElementById('valuePerCow').textContent = '$' + Math.round(valuePerCow).toLocaleString();
+            document.getElementById('totalCowValue').textContent = '$' + Math.round(totalCowValue).toLocaleString();
+            document.getElementById('dailyValuePerCow').textContent = '$' + dailyValuePerCow.toFixed(2);
+
+            if (includeBitcoin) {
+                document.getElementById('heatRequired').textContent = heatRequiredMBTUHr.toFixed(1);
+                document.getElementById('bitcoinHeat').textContent = bitcoinHeatMBTUHr.toFixed(1);
+                document.getElementById('heatCoverage').textContent = Math.round(heatCoverage) + '%';
+                document.getElementById('heatSavings').textContent = '$' + Math.round(heatSavings).toLocaleString();
+                
+                document.getElementById('bitcoinPower').textContent = Math.round(bitcoinPowerKW).toLocaleString();
+                document.getElementById('bitcoinRevenue').textContent = '$' + Math.round(bitcoinRevenue).toLocaleString();
+                document.getElementById('totalRevenue').textContent = '$' + Math.round(totalRevenue).toLocaleString();
+                document.getElementById('revenueBoost').textContent = Math.round(revenueBoost) + '%';
+            }
+
+            // Show/hide bitcoin sections
+            toggleBitcoinSections(includeBitcoin);
+        }
+
+        function toggleBitcoinSections(show) {
+            document.getElementById('bitcoinInputs').style.display = show ? 'block' : 'none';
+            document.getElementById('heatSection').style.display = show ? 'block' : 'none';
+            document.getElementById('bitcoinSection').style.display = show ? 'block' : 'none';
+        }
+
+        function toggleAdvanced() {
+            const advanced = document.getElementById('advancedInputs');
+            advanced.classList.toggle('show');
+        }
+
+        function setRate(rate) {
+            document.getElementById('electricityRate').value = rate;
+            calculateResults();
+        }
+
+        // Event listeners
+        document.getElementById('numCows').addEventListener('input', calculateResults);
+        document.getElementById('digesterType').addEventListener('change', calculateResults);
+        document.getElementById('genEfficiency').addEventListener('change', calculateResults);
+        document.getElementById('includeBitcoin').addEventListener('change', calculateResults);
+        document.getElementById('numMiners').addEventListener('input', calculateResults);
+        document.getElementById('electricityRate').addEventListener('input', calculateResults);
+        document.getElementById('captureRate').addEventListener('input', calculateResults);
+        document.getElementById('parasiticLoad').addEventListener('input', calculateResults);
+        document.getElementById('ambientTemp').addEventListener('input', calculateResults);
+
+        // Initialize
+        calculateResults();
+    </script>
+</body>
+</html>
