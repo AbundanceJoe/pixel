@@ -30,13 +30,13 @@
             padding: 30px 20px;
             background: rgba(30, 42, 62, 0.3);
             border-radius: 20px;
-            border: 1px solid rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(0, 210, 254, 0.2);
         }
 
         .header h1 {
             font-size: 2.5em;
             margin-bottom: 10px;
-            background: linear-gradient(45deg, #22c55e, #10b981, #059669);
+            background: linear-gradient(45deg, #00D1FE, #0EA5E9, #0369A1);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -61,7 +61,7 @@
             background: rgba(30, 42, 62, 0.4);
             padding: 30px;
             border-radius: 20px;
-            border: 1px solid rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(0, 210, 254, 0.1);
             height: fit-content;
         }
 
@@ -69,7 +69,7 @@
             background: rgba(30, 42, 62, 0.4);
             padding: 30px;
             border-radius: 20px;
-            border: 1px solid rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(0, 210, 254, 0.1);
         }
 
         .input-group {
@@ -81,7 +81,7 @@
             align-items: center;
             font-size: 1.1em;
             font-weight: 600;
-            color: #22c55e;
+            color: #00D1FE;
             margin-bottom: 8px;
         }
 
@@ -96,15 +96,15 @@
             font-size: 1.1em;
             background: rgba(15, 23, 42, 0.8);
             color: #e1e8f0;
-            border: 2px solid rgba(34, 197, 94, 0.2);
+            border: 2px solid rgba(0, 210, 254, 0.2);
             border-radius: 10px;
             transition: all 0.3s ease;
         }
 
         input[type="number"]:focus, select:focus {
             outline: none;
-            border-color: #22c55e;
-            box-shadow: 0 0 20px rgba(34, 197, 94, 0.2);
+            border-color: #00D1FE;
+            box-shadow: 0 0 20px rgba(0, 210, 254, 0.2);
         }
 
         .result-card {
@@ -112,11 +112,11 @@
             padding: 20px;
             border-radius: 15px;
             margin-bottom: 20px;
-            border-left: 4px solid #22c55e;
+            border-left: 4px solid #00D1FE;
         }
 
         .result-card h3 {
-            color: #22c55e;
+            color: #00D1FE;
             margin-bottom: 15px;
             font-size: 1.2em;
             display: flex;
@@ -140,7 +140,7 @@
         .stat-value {
             font-size: 1.4em;
             font-weight: bold;
-            color: #22c55e;
+            color: #00D1FE;
             display: block;
         }
 
@@ -153,16 +153,16 @@
         .big-result {
             text-align: center;
             padding: 30px;
-            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(16, 185, 129, 0.05));
+            background: linear-gradient(135deg, rgba(0, 210, 254, 0.1), rgba(14, 165, 233, 0.05));
             border-radius: 20px;
             margin: 20px 0;
-            border: 2px solid rgba(34, 197, 94, 0.2);
+            border: 2px solid rgba(0, 210, 254, 0.2);
         }
 
         .big-result .value {
             font-size: 3em;
             font-weight: bold;
-            color: #22c55e;
+            color: #00D1FE;
             display: block;
             margin-bottom: 10px;
         }
@@ -193,7 +193,7 @@
         }
 
         .advanced-toggle {
-            background: #22c55e;
+            background: #00D1FE;
             color: #0f172a;
             padding: 10px 20px;
             border: none;
@@ -205,7 +205,7 @@
         }
 
         .advanced-toggle:hover {
-            background: #16a34a;
+            background: #0284C7;
             transform: translateY(-2px);
         }
 
@@ -232,7 +232,7 @@
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #22c55e, #10b981);
+            background: linear-gradient(90deg, #00D1FE, #0EA5E9);
             transition: width 0.5s ease;
         }
 
@@ -241,12 +241,12 @@
             margin-top: 40px;
             padding: 20px;
             color: #94a3b8;
-            border-top: 1px solid rgba(34, 197, 94, 0.1);
+            border-top: 1px solid rgba(0, 210, 254, 0.1);
         }
 
         .alert {
-            background: rgba(34, 197, 94, 0.1);
-            border: 1px solid #22c55e;
+            background: rgba(0, 210, 254, 0.1);
+            border: 1px solid #00D1FE;
             padding: 15px;
             border-radius: 10px;
             margin-bottom: 20px;
@@ -320,11 +320,11 @@
 
                 <div class="input-group">
                     <label><span class="emoji">💰</span>Electricity Rate (¢/kWh)</label>
-                    <input type="number" id="electricityRate" value="8.0" min="1" max="50" step="0.1">
+                    <input type="number" id="electricityRate" value="6" min="1" max="50" step="0.1">
                     <div style="display: flex; gap: 8px; margin-top: 8px;">
-                        <button onclick="setRate(4.5)" style="background: rgba(34, 197, 94, 0.2); border: 1px solid #22c55e; color: #22c55e; padding: 4px 8px; border-radius: 4px; font-size: 0.8em; cursor: pointer;">Wholesale</button>
-                        <button onclick="setRate(8.0)" style="background: rgba(34, 197, 94, 0.2); border: 1px solid #22c55e; color: #22c55e; padding: 4px 8px; border-radius: 4px; font-size: 0.8em; cursor: pointer;">Industrial</button>
-                        <button onclick="setRate(13.5)" style="background: rgba(34, 197, 94, 0.2); border: 1px solid #22c55e; color: #22c55e; padding: 4px 8px; border-radius: 4px; font-size: 0.8em; cursor: pointer;">Residential</button>
+                        <button onclick="setRate(2)" style="background: rgba(0, 210, 254, 0.2); border: 1px solid #00D1FE; color: #00D1FE; padding: 4px 8px; border-radius: 4px; font-size: 0.8em; cursor: pointer;">Wholesale</button>
+                        <button onclick="setRate(6)" style="background: rgba(0, 210, 254, 0.2); border: 1px solid #00D1FE; color: #00D1FE; padding: 4px 8px; border-radius: 4px; font-size: 0.8em; cursor: pointer;">Industrial</button>
+                        <button onclick="setRate(11)" style="background: rgba(0, 210, 254, 0.2); border: 1px solid #00D1FE; color: #00D1FE; padding: 4px 8px; border-radius: 4px; font-size: 0.8em; cursor: pointer;">Residential</button>
                     </div>
                 </div>
 
@@ -342,6 +342,11 @@
                     </div>
                     
                     <div class="input-group">
+                        <label><span class="emoji">⚙️</span>Uptime Factor (%)</label>
+                        <input type="number" id="uptimeFactor" value="92" min="50" max="100">
+                    </div>
+                    
+                    <div class="input-group">
                         <label><span class="emoji">🌡️</span>Ambient Temperature (°F)</label>
                         <input type="number" id="ambientTemp" value="45" min="-20" max="100">
                     </div>
@@ -354,12 +359,66 @@
                     <span class="label">MW Continuous Power Generation</span>
                 </div>
 
-                <div class="result-card" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(16, 185, 129, 0.05)); border: 2px solid rgba(34, 197, 94, 0.2);">
+                <div class="result-card" style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(0, 210, 254, 0.3);">
+                    <h3><span class="emoji">📊</span>Step-by-Step Calculation</h3>
+                    <div style="font-size: 0.85em; line-height: 1.8;">
+                        <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(0,210,254,0.1);">
+                            <span>Total Wet Manure</span>
+                            <span><span id="totalManure">0</span> lbs/day</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(0,210,254,0.1);">
+                            <span>Captured Manure (87%)</span>
+                            <span><span id="capturedManure">0</span> lbs/day</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(0,210,254,0.1);">
+                            <span>Total Solids (13%)</span>
+                            <span><span id="totalSolids">0</span> lbs TS/day</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(0,210,254,0.1);">
+                            <span>Volatile Solids (83%)</span>
+                            <span><span id="volatileSolids">0</span> lbs VS/day</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(0,210,254,0.1);">
+                            <span>VS Destroyed (45%)</span>
+                            <span><span id="vsDestroyed">0</span> lbs VS/day</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(0,210,254,0.1);">
+                            <span>Biogas Produced</span>
+                            <span><span id="biogasDaily">0</span> ft³/day</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(0,210,254,0.1);">
+                            <span>Methane (60%)</span>
+                            <span><span id="methaneDaily">0</span> ft³ CH₄/day</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(0,210,254,0.1);">
+                            <span>Thermal Energy</span>
+                            <span><span id="thermalBTU">0</span> BTU/day</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(0,210,254,0.1);">
+                            <span>Thermal MWh</span>
+                            <span><span id="thermalMWh">0</span> MWh/day</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(0,210,254,0.1);">
+                            <span>Gross Electrical</span>
+                            <span><span id="grossMWh">0</span> MWh/day</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(0,210,254,0.1);">
+                            <span>Net (after 12% parasitic)</span>
+                            <span><span id="netMWh">0</span> MWh/day</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 4px 0;">
+                            <span>Net (after 92% uptime)</span>
+                            <span><span id="netMWhUptime">0</span> MWh/day</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card" style="background: linear-gradient(135deg, rgba(0, 210, 254, 0.1), rgba(14, 165, 233, 0.05)); border: 2px solid rgba(0, 210, 254, 0.2);">
                     <h3><span class="emoji">🐄</span>Cow Power Value</h3>
                     <div class="stat-grid">
                         <div class="stat">
-                            <span class="stat-value" id="powerPerCow">0.0</span>
-                            <div class="stat-label">kW per cow</div>
+                            <span class="stat-value" id="kWhPerCow">0.0</span>
+                            <div class="stat-label">kWh/cow/day</div>
                         </div>
                         <div class="stat">
                             <span class="stat-value" id="valuePerCow">$0</span>
@@ -380,19 +439,19 @@
                     <h3><span class="emoji">🫧</span>Biogas Production</h3>
                     <div class="stat-grid">
                         <div class="stat">
-                            <span class="stat-value" id="biogasDaily">0</span>
+                            <span class="stat-value" id="biogasDailyCard">0</span>
                             <div class="stat-label">ft³/day biogas</div>
                         </div>
                         <div class="stat">
-                            <span class="stat-value" id="methaneDaily">0</span>
+                            <span class="stat-value" id="methaneDailyCard">0</span>
                             <div class="stat-label">ft³/day methane</div>
                         </div>
                         <div class="stat">
-                            <span class="stat-value" id="methaneValue">$0</span>
+                            <span class="stat-value" id="methaneValueCard">$0</span>
                             <div class="stat-label">Daily methane value</div>
                         </div>
                         <div class="stat">
-                            <span class="stat-value" id="dailyEnergy">0</span>
+                            <span class="stat-value" id="dailyEnergyCard">0</span>
                             <div class="stat-label">MWh/day thermal</div>
                         </div>
                     </div>
@@ -506,18 +565,24 @@
     </div>
 
     <script>
-        // Constants based on your research
+        // Constants based on EPA AgSTAR methodology
+        // Ref: https://www.epa.gov/agstar
         const CONSTANTS = {
-            MANURE_PER_COW_LBS: 120,
-            BIOGAS_PER_COW_CFD: 323,
-            METHANE_PERCENTAGE: 0.60,
-            BTU_PER_CF_METHANE: 1000,
-            BTU_TO_KWH: 3412,
-            METHANE_PRICE_PER_CF: 0.005, // $5 per MCF
+            MANURE_PER_COW_LBS: 150,        // lbs wet manure/cow/day
+            TOTAL_SOLIDS_PCT: 0.13,          // 13% TS in manure
+            VOLATILE_SOLIDS_PCT: 0.83,       // 83% of TS is volatile
+            VS_DESTRUCTION_RATE: 0.45,       // 45% VS destroyed in digester
+            BIOGAS_PER_LB_VS_DESTROYED: 15, // ft3 biogas per lb VS destroyed
+            METHANE_PERCENTAGE: 0.60,        // 60% methane in biogas
+            BTU_PER_CF_METHANE: 1000,       // BTU per ft3 methane
+            BTU_TO_KWH: 3412,                // BTU per kWh
+            UPTIME_FACTOR: 0.92,             // 92% uptime
+            PARASITIC_LOAD: 0.12,             // 12% parasitic load
+            METHANE_PRICE_PER_CF: 0.005,     // $5 per MCF
             BITCOIN_PRICE: 95000,
             MINER_POWER_KW: 3.5,
-            MINER_HEAT_BTU_HR: 11950, // ~3.5kW * 3412 BTU/kWh
-            MINER_DAILY_BTC: 0.00001, // Rough estimate
+            MINER_HEAT_BTU_HR: 11950,
+            MINER_DAILY_BTC: 0.00001,
             HEATING_COST_PER_MBTU: 15
         };
 
@@ -529,86 +594,103 @@
             const numMiners = parseInt(document.getElementById('numMiners').value) || 0;
             const electricityRate = parseFloat(document.getElementById('electricityRate').value) || 8.0;
             const captureRate = parseFloat(document.getElementById('captureRate').value) / 100 || 0.87;
-            const parasiticLoad = parseFloat(document.getElementById('parasiticLoad').value) / 100 || 0.12;
+            const parasiticLoad = parseFloat(document.getElementById('parasiticLoad').value) / 100 || CONSTANTS.PARASITIC_LOAD;
+            const uptimeFactor = parseFloat(document.getElementById('uptimeFactor').value) / 100 || CONSTANTS.UPTIME_FACTOR;
             const ambientTemp = parseFloat(document.getElementById('ambientTemp').value) || 45;
 
-            // Biogas calculations
-            const biogasDaily = numCows * CONSTANTS.BIOGAS_PER_COW_CFD * captureRate;
+            // STEP 1: Manure Production
+            const totalManure = numCows * CONSTANTS.MANURE_PER_COW_LBS;
+            const capturedManure = totalManure * captureRate;
+            const totalSolids = capturedManure * CONSTANTS.TOTAL_SOLIDS_PCT;
+            const volatileSolids = totalSolids * CONSTANTS.VOLATILE_SOLIDS_PCT;
+
+            // STEP 2: Biogas Production
+            const vsDestroyed = volatileSolids * CONSTANTS.VS_DESTRUCTION_RATE;
+            const biogasDaily = vsDestroyed * CONSTANTS.BIOGAS_PER_LB_VS_DESTROYED;
             const methaneDaily = biogasDaily * CONSTANTS.METHANE_PERCENTAGE;
+
+            // STEP 3: Thermal Energy
             const thermalBTUDaily = methaneDaily * CONSTANTS.BTU_PER_CF_METHANE;
             const thermalMWhDaily = thermalBTUDaily / CONSTANTS.BTU_TO_KWH / 1000;
 
-            // Power generation
-            const electricalMWhDaily = thermalMWhDaily * genEfficiency;
-            const grossPowerMW = electricalMWhDaily / 24;
-            const netPowerMW = grossPowerMW * (1 - parasiticLoad);
+            // STEP 4: Electrical Generation
+            const grossMWhDaily = thermalMWhDaily * genEfficiency;
+            const netMWhDaily = grossMWhDaily * (1 - parasiticLoad);
+            const netMWhWithUptime = netMWhDaily * uptimeFactor;
 
-            // Heat requirements (varies by digester type and ambient temp)
+            // STEP 5: Power Output (MW)
+            const grossPowerMW = grossMWhDaily / 24;
+            const netPowerMW = netMWhDaily / 24;
+            const netPowerMWWithUptime = netMWhWithUptime / 24;
+
+            // Heat requirements (for Bitcoin integration)
             const targetTemp = digesterType === 'thermophilic' ? 135 : 100;
             const tempDiff = targetTemp - ambientTemp;
-            const heatRequiredMBTUHr = (numCows * 0.5 * tempDiff) / 1000; // Simplified calc
+            const heatRequiredMBTUHr = (numCows * 0.5 * tempDiff) / 1000;
 
             // Bitcoin mining calculations
             const bitcoinPowerKW = numMiners * CONSTANTS.MINER_POWER_KW;
             const bitcoinHeatMBTUHr = (numMiners * CONSTANTS.MINER_HEAT_BTU_HR) / 1000000;
-            const heatCoverage = Math.min(100, (bitcoinHeatMBTUHr / heatRequiredMBTUHr) * 100);
+            const heatCoverage = heatRequiredMBTUHr > 0 ? Math.min(100, (bitcoinHeatMBTUHr / heatRequiredMBTUHr) * 100) : 0;
 
             // Revenue calculations
-            const methaneValue = methaneDaily * CONSTANTS.METHANE_PRICE_PER_CF;
-            const powerPricePer_MWh = electricityRate * 10; // Convert cents/kWh to $/MWh
-            const dailyPowerRevenue = netPowerMW * 24 * powerPricePer_MWh;
+            const powerPricePerMWh = electricityRate * 10;
+            const dailyPowerRevenue = netMWhWithUptime * powerPricePerMWh;
+            const monthlyRevenue = dailyPowerRevenue * 30;
+            const annualRevenue = dailyPowerRevenue * 365;
             const bitcoinRevenue = numMiners * CONSTANTS.MINER_DAILY_BTC * CONSTANTS.BITCOIN_PRICE;
             const heatSavings = Math.min(heatRequiredMBTUHr, bitcoinHeatMBTUHr) * CONSTANTS.HEATING_COST_PER_MBTU;
             const totalRevenue = dailyPowerRevenue + bitcoinRevenue + heatSavings;
             const revenueBoost = dailyPowerRevenue > 0 ? ((totalRevenue - dailyPowerRevenue) / dailyPowerRevenue) * 100 : 0;
 
-            // Calculate kWh values
-            const dailykWh = netPowerMW * 1000 * 24; // MW to kW * 24 hours
-            const annualkWh = dailykWh * 365;
-            const monthlyRevenue = dailyPowerRevenue * 30;
+            // Per-cow metrics
+            const kWhPerCowPerDay = numCows > 0 ? (netMWhWithUptime * 1000) / numCows : 0;
+            const valuePerCowPerDay = numCows > 0 ? dailyPowerRevenue / numCows : 0;
 
-            // Calculate per-cow values
-            const powerPerCow = numCows > 0 ? (netPowerMW * 1000) / numCows : 0;
-            const valuePerCow = numCows > 0 ? (dailyPowerRevenue * 365) / numCows : 0;
-            const dailyValuePerCow = numCows > 0 ? dailyPowerRevenue / numCows : 0;
-            const totalCowValue = dailyPowerRevenue * 365;
-
-            // Update UI
-            document.getElementById('totalPowerOutput').textContent = netPowerMW.toFixed(1);
+            // Update display
+            document.getElementById('totalManure').textContent = Math.round(totalManure).toLocaleString();
+            document.getElementById('capturedManure').textContent = Math.round(capturedManure).toLocaleString();
+            document.getElementById('totalSolids').textContent = Math.round(totalSolids).toLocaleString();
+            document.getElementById('volatileSolids').textContent = Math.round(volatileSolids).toLocaleString();
+            document.getElementById('vsDestroyed').textContent = Math.round(vsDestroyed).toLocaleString();
             document.getElementById('biogasDaily').textContent = Math.round(biogasDaily).toLocaleString();
             document.getElementById('methaneDaily').textContent = Math.round(methaneDaily).toLocaleString();
-            document.getElementById('methaneValue').textContent = '$' + Math.round(methaneValue).toLocaleString();
-            document.getElementById('dailyEnergy').textContent = thermalMWhDaily.toFixed(1);
+            document.getElementById('thermalBTU').textContent = Math.round(thermalBTUDaily).toLocaleString();
+            document.getElementById('thermalMWh').textContent = thermalMWhDaily.toFixed(1);
+            document.getElementById('grossMWh').textContent = grossMWhDaily.toFixed(1);
+            document.getElementById('netMWh').textContent = netMWhDaily.toFixed(1);
+            document.getElementById('netMWhUptime').textContent = netMWhWithUptime.toFixed(1);
             
-            document.getElementById('grossPower').textContent = grossPowerMW.toFixed(1);
-            document.getElementById('netPower').textContent = netPowerMW.toFixed(1);
-            document.getElementById('dailykWh').textContent = Math.round(dailykWh).toLocaleString();
-            document.getElementById('annualkWh').textContent = Math.round(annualkWh).toLocaleString();
+            // Also update the Biogas Production card
+            document.getElementById('biogasDailyCard').textContent = Math.round(biogasDaily).toLocaleString();
+            document.getElementById('methaneDailyCard').textContent = Math.round(methaneDaily).toLocaleString();
+            document.getElementById('dailyEnergyCard').textContent = thermalMWhDaily.toFixed(1);
             
-            document.getElementById('electricityRateDisplay').textContent = electricityRate.toFixed(1) + '¢';
+            // Main power output display
+            document.getElementById('grossPower').textContent = grossPowerMW.toFixed(3);
+            document.getElementById('netPower').textContent = netPowerMWWithUptime.toFixed(3);
+            document.getElementById('totalPowerOutput').textContent = netPowerMWWithUptime.toFixed(3);
+            document.getElementById('dailykWh').textContent = Math.round(netMWhWithUptime * 1000).toLocaleString();
+            document.getElementById('annualkWh').textContent = Math.round(netMWhWithUptime * 365 * 1000).toLocaleString();
+            document.getElementById('kWhPerCow').textContent = kWhPerCowPerDay.toFixed(1);
+            
             document.getElementById('dailyRevenue').textContent = '$' + Math.round(dailyPowerRevenue).toLocaleString();
             document.getElementById('monthlyRevenue').textContent = '$' + Math.round(monthlyRevenue).toLocaleString();
-            document.getElementById('annualRevenue').textContent = '$' + Math.round(dailyPowerRevenue * 365).toLocaleString();
+            document.getElementById('annualRevenue').textContent = '$' + Math.round(annualRevenue).toLocaleString();
+            document.getElementById('electricityRateDisplay').textContent = electricityRate.toFixed(1) + '¢';
 
-            // Update cow value displays
-            document.getElementById('powerPerCow').textContent = powerPerCow.toFixed(2);
-            document.getElementById('valuePerCow').textContent = '$' + Math.round(valuePerCow).toLocaleString();
-            document.getElementById('totalCowValue').textContent = '$' + Math.round(totalCowValue).toLocaleString();
-            document.getElementById('dailyValuePerCow').textContent = '$' + dailyValuePerCow.toFixed(2);
-
+            // Bitcoin sections
             if (includeBitcoin) {
                 document.getElementById('heatRequired').textContent = heatRequiredMBTUHr.toFixed(1);
                 document.getElementById('bitcoinHeat').textContent = bitcoinHeatMBTUHr.toFixed(1);
                 document.getElementById('heatCoverage').textContent = Math.round(heatCoverage) + '%';
                 document.getElementById('heatSavings').textContent = '$' + Math.round(heatSavings).toLocaleString();
-                
                 document.getElementById('bitcoinPower').textContent = Math.round(bitcoinPowerKW).toLocaleString();
                 document.getElementById('bitcoinRevenue').textContent = '$' + Math.round(bitcoinRevenue).toLocaleString();
                 document.getElementById('totalRevenue').textContent = '$' + Math.round(totalRevenue).toLocaleString();
                 document.getElementById('revenueBoost').textContent = Math.round(revenueBoost) + '%';
             }
 
-            // Show/hide bitcoin sections
             toggleBitcoinSections(includeBitcoin);
         }
 
@@ -637,6 +719,7 @@
         document.getElementById('electricityRate').addEventListener('input', calculateResults);
         document.getElementById('captureRate').addEventListener('input', calculateResults);
         document.getElementById('parasiticLoad').addEventListener('input', calculateResults);
+        document.getElementById('uptimeFactor').addEventListener('input', calculateResults);
         document.getElementById('ambientTemp').addEventListener('input', calculateResults);
 
         // Initialize
